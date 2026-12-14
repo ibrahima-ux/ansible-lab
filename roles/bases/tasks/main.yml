@@ -1,0 +1,12 @@
+---
+- name: Mettre à jour le cache des paquets
+  apt:
+    update_cache: true
+- name: Installer curl
+  apt:
+    name: curl
+    state: present
+- name: Créer un fichier de preuve que le rôle a tourné
+  file:
+    path: /tmp/role_base_applique.txt
+    state: touch

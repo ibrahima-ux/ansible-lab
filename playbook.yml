@@ -1,26 +1,6 @@
 ---
-# Nom du playbook, juste pour s'y retrouver
-- name: Mon premier playbook Ansible
-  # hosts : à qui ce playbook s'applique (le groupe "cible" défini dans inventory.ini)
-  hosts: cible
-  # become: true = équivalent de "sudo", pour avoir les droits admin sur la cible
+- name: Appliquer la configuration de base sur tout le parc
+  hosts: parc
   become: true
-
-  # tasks : la liste des actions à exécuter, dans l'ordre
-  tasks:
-    # Première tâche : met à jour la liste des paquets disponibles (comme "apt update")
-    - name: Mettre à jour le cache des paquets
-      apt:
-        update_cache: true
-
-    # Deuxième tâche : installe curl si pas déjà présent (comme "apt install curl")
-    - name: Installer curl
-      apt:
-        name: curl
-        state: present
-
-    # Troisième tâche : crée un fichier vide, juste pour prouver que le playbook a tourné
-    - name: Créer un fichier de test
-      file:
-        path: /tmp/ansible_a_fonctionne.txt
-        state: touch
+  roles:
+    - bases
